@@ -11,9 +11,6 @@ def main():
         print(count_instructions(content))
 
 
-COLORS = "roygbv"
-
-
 def count_instructions(content):
     instructions = 0
     for line in content:
@@ -26,14 +23,14 @@ def count_min_instructions(line):
     for length in range(1, len(line) + 1):
         for start in range(length):
             candidates = set()
+
             for i in range(start, len(line), length):  # look for restrictions
                 if line[i] != '?':                     # on indices i * start
                     candidates.add(line[i])
 
-                if len(candidates) > 1:
+                if len(candidates) > 1:  # contradiction
                     break
-
-            if len(candidates) > 1:  # contradiction
+            if len(candidates) > 1:
                 break
         else:
             return length

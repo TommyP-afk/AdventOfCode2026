@@ -19,12 +19,12 @@ def get_squares(content):
             # ri, ci = top left corner coordinates
 
             for dri in range(0, len(content) - ri):
-                for cri in range(1, len(content[ri]) - ci):
+                for dci in range(1, len(content[ri]) - ci):
 
-                    if dri == 0 and cri == 0:
+                    if dri == 0 and dci == 0:
                         continue
 
-                    vr, vc = dri, cri  # vector
+                    vr, vc = dri, dci  # vector
                     r, c = ri, ci  # coords
 
                     for _ in range(3):  # look for corners clockwise

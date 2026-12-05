@@ -11,8 +11,9 @@ def main():
         print(count_instructions(content))
 
 
-def count_instructions(content):
+def count_instructions(content: list[str]) -> int:
     instructions = 0
+
     for line in content:
         instructions += count_min_instructions(line)
 

@@ -13,6 +13,7 @@ def main():
 
 def task(seed: str, password_start: int, password_length: int) -> str:
     res = ""
+
     for i in range(password_length):
         idx = password_start + i - 1
         n = None
@@ -21,8 +22,9 @@ def task(seed: str, password_start: int, password_length: int) -> str:
             # using arithmetic sequence
             n = (-1 + math.isqrt(1 + 8*(idx - len(seed)))) // 2
             m = n + 1
-            current_length = len(seed) + (m * m + m) // 2
+            current_length = len(seed) + (m * (m + 1)) // 2
             idx = current_length - idx + n - 1
+
         res += seed[idx]
     return res
 
